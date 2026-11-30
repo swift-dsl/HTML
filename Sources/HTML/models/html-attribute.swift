@@ -124,6 +124,16 @@ public struct HTMLAttribute: ExpressibleByDictionaryLiteral, Sendable {
         ["href": value]
     }
 
+    /// Sets `key` to `value`, replacing every value it had (where `merge`
+    /// appends, so a key can occur twice).
+    public mutating func set(
+        _ key: String,
+        _ value: String
+    ) {
+        storage.removeAll { $0.0 == key }
+        storage.append((key, value))
+    }
+
     public mutating func merge(
         _ other: HTMLAttribute
     ) {
