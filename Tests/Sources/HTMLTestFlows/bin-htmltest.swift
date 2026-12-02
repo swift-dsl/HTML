@@ -23,7 +23,32 @@ enum HTMLFlowSuite:
         serializationPolicy,
         semanticContentParity,
         plainTextCollection,
+        timeElement,
     ]
+
+    static let timeElement =
+        TestFlow(
+            "time-element",
+            title: "HTML.time carries the machine-readable datetime and readable content",
+            tags: ["html", "elements"]
+        ) {
+            let document = HTMLDocument(
+                attributes: .empty,
+                body: [
+                    HTML.time(datetime: "2022-06-14", ["class": "date"]) {
+                        HTML.text("14 juni 2022")
+                    },
+                ]
+            )
+            let html = document.render(default: .minified)
+
+            try Expect.true(html.contains("<time"), "time.tag")
+            try Expect.true(html.contains("datetime=\"2022-06-14\""), "time.datetime")
+            try Expect.true(html.contains("class=\"date\""), "time.attributes")
+            try Expect.true(html.contains(">14 juni 2022</time>"), "time.content")
+
+            return []
+        }
 
     static let serializationPolicy =
         TestFlow(

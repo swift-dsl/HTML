@@ -129,6 +129,19 @@ public enum HTML {
         el("small", attrs, c)
     }
 
+    /// `<time datetime="…">`: a date or time, machine-readable in
+    /// `datetime` (ISO 8601: `2022`, `2022-06`, `2022-06-14`,
+    /// `2022-06-14T10:00`), readable in the content.
+    public static func time(
+        datetime: String,
+        _ attrs: HTMLAttribute = HTMLAttribute(),
+        @HTMLBuilder _ c: () -> [any HTMLNode]
+    ) -> any HTMLNode {
+        var merged = attrs
+        merged.merge(["datetime": datetime])
+        return el("time", merged, c)
+    }
+
     @inlinable
     public static func repeating(_ n: Int, @HTMLBuilder builder: () -> [any HTMLNode]) -> [any HTMLNode] {
         var out: [any HTMLNode] = []
