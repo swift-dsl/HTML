@@ -24,7 +24,36 @@ enum HTMLFlowSuite:
         semanticContentParity,
         plainTextCollection,
         timeElement,
+        tagVocabulary,
     ]
+
+    static let tagVocabulary =
+        TestFlow(
+            "tag-vocabulary",
+            title: "HTMLTag names round-trip, custom tags compare by name, void tags render without a close",
+            tags: ["html", "elements"]
+        ) {
+            for tag in HTMLTag.known {
+                try Expect.equal(HTMLTag(name: tag.name), tag, "tag.roundtrip.\(tag.name)")
+            }
+            try Expect.equal(HTMLTag(name: "DIV"), .div, "tag.case-insensitive")
+            try Expect.equal(HTMLTag(name: "linearGradient"), .linearGradient, "tag.svg-camel-case")
+            try Expect.equal(HTMLTag(name: "x-card"), .custom("x-card"), "tag.custom")
+            try Expect.equal(HTMLTag.custom("div"), .div, "tag.custom-equals-known")
+            try Expect.equal(HTMLTag.heading(0), .h1, "tag.heading.low")
+            try Expect.equal(HTMLTag.heading(3), .h3, "tag.heading")
+            try Expect.equal(HTMLTag.heading(9), .h6, "tag.heading.high")
+            try Expect.equal(HTMLTag.h4.headingLevel, 4, "tag.heading-level")
+
+            let html = [
+                HTML.el(.br),
+                HTML.el(.custom("x-card")) { HTML.text("a") },
+                HTML.el(.`var`) { HTML.text("n") },
+            ].snippet(options: .Defaults.minified())
+            try Expect.equal(html, "<br><x-card>a</x-card><var>n</var>", "tag.render")
+
+            return []
+        }
 
     static let timeElement =
         TestFlow(

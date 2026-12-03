@@ -1,13 +1,13 @@
 import Foundation
 
 public struct HTMLElement: HTMLNode {
-    public let tag: String
+    public let tag: HTMLTag
     public var attrs: HTMLAttribute
     public var children: [any HTMLNode]
-    public var selfClosing: Bool // NEW
+    public var selfClosing: Bool
 
     public init(
-        _ tag: String,
+        _ tag: HTMLTag,
         attrs: HTMLAttribute = HTMLAttribute(),
         children: [any HTMLNode] = [],
         selfClosing: Bool = false
@@ -23,7 +23,7 @@ public struct HTMLElement: HTMLNode {
         let pad = options.indentation ? String(repeating: " ", count: indent) : ""
         let nl  = (options.ensureTrailingNewline && options.newlineSeparated)  ? "\n" : ""
 
-        if HTMLSpec.isVoid(tag) {
+        if tag.isVoid {
             return options.indentation ? pad + open + nl : open
         }
         if selfClosing {
@@ -39,11 +39,12 @@ public struct HTMLElement: HTMLNode {
         let nl  = options.newlineSeparated ? "\n" : ""
 
         let attrStr = attrs.render(order: options.attributeOrder)
-        let open = attrStr.isEmpty ? "<\(tag)>" : "<\(tag) \(attrStr)>"
+        let name = tag.name
+        let open = attrStr.isEmpty ? "<\(name)>" : "<\(name) \(attrStr)>"
 
         // Tight rendering for whitespace-sensitive containers.
         // Prevent pretty-printing from inserting newlines/indentation that becomes visible inside <pre>/<code>.
-        if tag == "pre" || tag == "code" {
+        if tag == .pre || tag == .code {
             var tight = options
             tight.indentation = false
             tight.newlineSeparated = false
@@ -53,7 +54,7 @@ public struct HTMLElement: HTMLNode {
                 .map { $0.render(options: tight, indent: 0) }
                 .joined()
 
-            let body = "\(pad)\(open)\(inner)</\(tag)>"
+            let body = "\(pad)\(open)\(inner)</\(name)>"
             let outNL = options.newlineSeparated ? "\n" : ""
             return options.ensureTrailingNewline ? (body + outNL) : body
         }
@@ -64,8 +65,8 @@ public struct HTMLElement: HTMLNode {
             let empty = renderEmpty(open: open, indent: indent, options: options)
             if !empty.isEmpty { return empty }
             // fallback: explicit open/close
-            // return options.pretty ? pad + open + "</\(tag)>" + nl : open + "</\(tag)>"
-            let body = "\(pad)\(open)</\(tag)>"
+            // return options.pretty ? pad + open + "</\(name)>" + nl : open + "</\(name)>"
+            let body = "\(pad)\(open)</\(name)>"
             return options.ensureTrailingNewline ? (body + nl) : body
         }
 
@@ -77,14 +78,14 @@ public struct HTMLElement: HTMLNode {
             // Ensure first inner line is padded even if the first child didn’t add it
             let innerIndented = (options.indentation && !inner.hasPrefix(pad2)) ? (pad2 + inner) : inner
             let innerWithTerminatingNewline = innerIndented.hasSuffix("\n") ? innerIndented : (innerIndented + "\n")
-            let body = "\(pad)\(open)\n\(innerWithTerminatingNewline)\(pad)</\(tag)>"
+            let body = "\(pad)\(open)\n\(innerWithTerminatingNewline)\(pad)</\(name)>"
             return options.ensureTrailingNewline ? (body + "\n") : body
         } else {
             // Single-line inner content; still respect indentation for first inner line
             let childIndent = indent + options.indentStep
             let inner = children.map { $0.render(options: options, indent: childIndent) }.joined()
             let pad2 = options.indentation ? String(repeating: " ", count: childIndent) : ""
-            let body = "\(pad)\(open)\(options.indentation ? pad2 : "")\(inner)\(options.indentation ? pad : "")</\(tag)>"
+            let body = "\(pad)\(open)\(options.indentation ? pad2 : "")\(inner)\(options.indentation ? pad : "")</\(name)>"
             return options.ensureTrailingNewline ? (body + nl) : body
         }
     }

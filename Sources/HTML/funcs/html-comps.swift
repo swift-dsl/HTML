@@ -13,44 +13,44 @@ public enum HTML {
     }
 
     public static func el(
-        _ tag: String,
+        _ tag: HTMLTag,
         _ attrs: HTMLAttribute = HTMLAttribute(),
         @HTMLBuilder _ children: () -> [any HTMLNode] = { [] }
     ) -> any HTMLNode {
         HTMLElement(tag, attrs: attrs, children: children())
     }
 
-    public static func html(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("html", attrs, c) }
-    public static func head(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("head", attrs, c) }
-    public static func body(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("body", attrs, c) }
+    public static func html(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.html, attrs, c) }
+    public static func head(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.head, attrs, c) }
+    public static func body(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.body, attrs, c) }
 
     // Head primitives
-    public static func meta(_ attrs: HTMLAttribute) -> any HTMLNode { el("meta", attrs) }
-    public static func title(_ text: String) -> any HTMLNode { HTMLElement("title", children: [HTMLText(text)]) }
+    public static func meta(_ attrs: HTMLAttribute) -> any HTMLNode { el(.meta, attrs) }
+    public static func title(_ text: String) -> any HTMLNode { HTMLElement(.title, children: [HTMLText(text)]) }
 
     @available(*, deprecated, message: "Use HTML.link(.stylesheet(href:))")
-    public static func linkStylesheet(href: String) -> any HTMLNode { el("link", ["rel":"stylesheet","href": href]) }
+    public static func linkStylesheet(href: String) -> any HTMLNode { el(.link, ["rel":"stylesheet","href": href]) }
 
-    public static func stylesheet(href: String) -> any HTMLNode { el("link", ["rel":"stylesheet","href": href]) }
+    public static func stylesheet(href: String) -> any HTMLNode { el(.link, ["rel":"stylesheet","href": href]) }
 
-    public static func style(_ css: String) -> any HTMLNode { HTMLElement("style", children: [HTMLRaw(css)]) }
+    public static func style(_ css: String) -> any HTMLNode { HTMLElement(.style, children: [HTMLRaw(css)]) }
 
     // Body common
-    public static func div(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("div", attrs, c) }
-    public static func p(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("p", attrs, c) }
-    public static func span(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("span", attrs, c) }
+    public static func div(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.div, attrs, c) }
+    public static func p(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.p, attrs, c) }
+    public static func span(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.span, attrs, c) }
     public static func a(_ href: String, _ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        var merged = attrs; merged.merge(["href": href]); return el("a", merged, c)
+        var merged = attrs; merged.merge(["href": href]); return el(.a, merged, c)
     }
     // without href requirement
     public static func a(_ attrs: HTMLAttribute = [:],
                   @HTMLBuilder _ children: () -> [any HTMLNode]) -> any HTMLNode
     {
-        el("a", attrs, children)
+        el(.a, attrs, children)
     }
 
     public static func img(src: String, alt: String = "", _ attrs: HTMLAttribute = HTMLAttribute()) -> any HTMLNode {
-        var merged = attrs; merged.merge(["src": src, "alt": alt]); return el("img", merged)
+        var merged = attrs; merged.merge(["src": src, "alt": alt]); return el(.img, merged)
     }
 
     public static func img(
@@ -61,7 +61,7 @@ public enum HTML {
         var merged = attrs
         let resolvedSrc = try src_closure()
         merged.merge(["src": resolvedSrc, "alt": alt])
-        return el("img", merged)
+        return el(.img, merged)
     }
 
     public static func img(
@@ -76,57 +76,57 @@ public enum HTML {
         )
     }
 
-    public static func br() -> any HTMLNode { el("br") }
+    public static func br() -> any HTMLNode { el(.br) }
     public static func br(_ n: Int) -> HTMLFragment { Array(repeating: HTML.br(), count: n) }
 
-    public static func hr(_ attrs: HTMLAttribute = HTMLAttribute()) -> any HTMLNode { el("hr", attrs) }
+    public static func hr(_ attrs: HTMLAttribute = HTMLAttribute()) -> any HTMLNode { el(.hr, attrs) }
 
-    public static func code(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("code", attrs, c) }
-    public static func pre(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("pre", attrs, c) }
+    public static func code(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.code, attrs, c) }
+    public static func pre(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.pre, attrs, c) }
 
     // Lists
-    public static func ul(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("ul", attrs, c) }
-    public static func ol(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("ol", attrs, c) }
-    public static func li(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("li", attrs, c) }
+    public static func ul(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.ul, attrs, c) }
+    public static func ol(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.ol, attrs, c) }
+    public static func li(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.li, attrs, c) }
 
     // Tables
-    public static func table(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("table", attrs, c) }
-    public static func thead(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("thead", attrs, c) }
-    public static func tbody(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("tbody", attrs, c) }
-    public static func tfoot(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("tfoot", attrs, c) }
-    public static func tr(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("tr", attrs, c) }
-    public static func th(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("th", attrs, c) }
-    public static func td(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("td", attrs, c) }
+    public static func table(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.table, attrs, c) }
+    public static func thead(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.thead, attrs, c) }
+    public static func tbody(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.tbody, attrs, c) }
+    public static func tfoot(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.tfoot, attrs, c) }
+    public static func tr(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.tr, attrs, c) }
+    public static func th(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.th, attrs, c) }
+    public static func td(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.td, attrs, c) }
 
     // Text
     public static func text(_ s: String) -> any HTMLNode { HTMLText(s) }
     public static func raw(_ s: String)  -> any HTMLNode { HTMLRaw(s) }
 
     public static func b(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("b", attrs, c)
+        el(.b, attrs, c)
     }
 
     public static func i(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("i", attrs, c)
+        el(.i, attrs, c)
     }
 
     public static func strong(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("strong", attrs, c)
+        el(.strong, attrs, c)
     }
 
     public static func em(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("em", attrs, c)
+        el(.em, attrs, c)
     }
 
     public static func sup(_ attrs: HTMLAttribute = HTMLAttribute(), @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("sup", attrs, c)
+        el(.sup, attrs, c)
     }
 
     public static func small(
         _ attrs: HTMLAttribute = HTMLAttribute(),
         @HTMLBuilder _ c: () -> [any HTMLNode]
     ) -> any HTMLNode {
-        el("small", attrs, c)
+        el(.small, attrs, c)
     }
 
     /// `<time datetime="…">`: a date or time, machine-readable in
@@ -139,7 +139,7 @@ public enum HTML {
     ) -> any HTMLNode {
         var merged = attrs
         merged.merge(["datetime": datetime])
-        return el("time", merged, c)
+        return el(.time, merged, c)
     }
 
     @inlinable
@@ -169,7 +169,7 @@ public enum HTML {
         ) 
     }
 
-    public static func elSC(_ tag: String, _ attrs: HTMLAttribute = HTMLAttribute()) -> any HTMLNode {
+    public static func elSC(_ tag: HTMLTag, _ attrs: HTMLAttribute = HTMLAttribute()) -> any HTMLNode {
         HTMLElement(tag, attrs: attrs, children: [], selfClosing: true)
     }
 
@@ -186,84 +186,84 @@ public enum HTML {
 
     public static func header(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode])
         -> any HTMLNode
-    { el("header", a, c) }
+    { el(.header, a, c) }
 
     public static func nav(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode])
         -> any HTMLNode
-    { el("nav", a, c) }
+    { el(.nav, a, c) }
 
     public static func main(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode])
         -> any HTMLNode
-    { el("main", a, c) }
+    { el(.main, a, c) }
 
     public static func article(
         _ a: HTMLAttribute = [:],
         @HTMLBuilder _ c: () -> [any HTMLNode]
     ) -> any HTMLNode {
-        el("article", a, c)
+        el(.article, a, c)
     }
 
     public static func footer(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode])
         -> any HTMLNode
-    { el("footer", a, c) }
+    { el(.footer, a, c) }
     public static func section(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode])
         -> any HTMLNode
-    { el("section", a, c) }
+    { el(.section, a, c) }
     public static func figure(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode])
         -> any HTMLNode
-    { el("figure", a, c) }
+    { el(.figure, a, c) }
     public static func figcaption(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode])
         -> any HTMLNode
-    { el("figcaption", a, c) }
+    { el(.figcaption, a, c) }
     public static func blockquote(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode])
         -> any HTMLNode
-    { el("blockquote", a, c) }
+    { el(.blockquote, a, c) }
 
     public static func aside(
         _ a: HTMLAttribute = [:],
         @HTMLBuilder _ c: () -> [any HTMLNode]
     ) -> any HTMLNode {
-        el("aside", a, c)
+        el(.aside, a, c)
     }
 
     public static func details(
         _ a: HTMLAttribute = [:],
         @HTMLBuilder _ c: () -> [any HTMLNode]
     ) -> any HTMLNode {
-        el("details", a, c)
+        el(.details, a, c)
     }
 
     public static func summary(
         _ a: HTMLAttribute = [:],
         @HTMLBuilder _ c: () -> [any HTMLNode]
     ) -> any HTMLNode {
-        el("summary", a, c)
+        el(.summary, a, c)
     }
 
-    public static func h1(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("h1", a, c) }
-    public static func h2(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("h2", a, c) }
-    public static func h3(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("h3", a, c) }
-    public static func h4(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("h4", a, c) }
-    public static func h5(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("h5", a, c) }
-    public static func h6(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("h6", a, c) }
+    public static func h1(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.h1, a, c) }
+    public static func h2(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.h2, a, c) }
+    public static func h3(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.h3, a, c) }
+    public static func h4(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.h4, a, c) }
+    public static func h5(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.h5, a, c) }
+    public static func h6(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.h6, a, c) }
 
-    public static func picture(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("picture", a, c) }
-    public static func source(_ a: HTMLAttribute = [:]) -> any HTMLNode { el("source", a) }  // void handled centrally
-    public static func svg(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("svg", a, c) }
-    public static func path(_ a: HTMLAttribute = [:]) -> any HTMLNode { elSC("path", a) }
+    public static func picture(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.picture, a, c) }
+    public static func source(_ a: HTMLAttribute = [:]) -> any HTMLNode { el(.source, a) }  // void handled centrally
+    public static func svg(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.svg, a, c) }
+    public static func path(_ a: HTMLAttribute = [:]) -> any HTMLNode { elSC(.path, a) }
 
-    public static func form(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("form", a, c) }
-    public static func input(_ a: HTMLAttribute = [:]) -> any HTMLNode { el("input", a) }
-    public static func label(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("label", a, c) }
-    public static func button(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("button", a, c) }
-    public static func textarea(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el("textarea", a, c) }
+    public static func form(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.form, a, c) }
+    public static func input(_ a: HTMLAttribute = [:]) -> any HTMLNode { el(.input, a) }
+    public static func label(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.label, a, c) }
+    public static func button(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.button, a, c) }
+    public static func textarea(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode { el(.textarea, a, c) }
 
     public static func fieldset(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("fieldset", a, c)
+        el(.fieldset, a, c)
     }
 
     public static func legend(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("legend", a, c)
+        el(.legend, a, c)
     }
 
     public static func type(_ value: String) -> HTMLAttribute { ["type": value] }
@@ -278,13 +278,13 @@ public enum HTML {
     public static func required(_ enabled: Bool = true) -> HTMLAttribute { .bool("required", enabled) }
 
     public static func select(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("select", a, c)
+        el(.select, a, c)
     }
     public static func option(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("option", a, c)
+        el(.option, a, c)
     }
     public static func optgroup(_ a: HTMLAttribute = [:], @HTMLBuilder _ c: () -> [any HTMLNode]) -> any HTMLNode {
-        el("optgroup", a, c)
+        el(.optgroup, a, c)
     }
 }
 
@@ -316,26 +316,26 @@ public extension HTML {
         if let nonce { a.merge(["nonce": nonce]) }
         if `defer` { a.merge(.bool("defer", true)) }
         if async { a.merge(.bool("async", true)) }
-        return el("script", a)
+        return el(.script, a)
     }
 
     static func scriptInline(_ js: String, type: String? = nil, nonce: String? = nil) -> any HTMLNode {
         var a: HTMLAttribute = [:]
         if let type { a.merge(["type": type]) }
         if let nonce { a.merge(["nonce": nonce]) }
-        return el("script", a) { [HTML.raw(js)] }
+        return el(.script, a) { [HTML.raw(js)] }
     }
 
     static func link(_ spec: HTMLLinkSpec, _ extra: HTMLAttribute = [:]) -> any HTMLNode {
         var a = spec.attributes()
         a.merge(extra) 
-        return el("link", a)
+        return el(.link, a)
     }
 
     static func meta(_ spec: HTMLMetaSpec, _ extra: HTMLAttribute = [:]) -> any HTMLNode {
         var a = spec.attributes()
         a.merge(extra)
-        return el("meta", a)
+        return el(.meta, a)
     }
 }
 
@@ -427,7 +427,7 @@ extension HTML {
         @HTMLBuilder _ c: () -> [any HTMLNode]
     ) -> any HTMLNode {
         el(
-            "dl",
+            .dl,
             attrs,
             c
         )
@@ -438,7 +438,7 @@ extension HTML {
         @HTMLBuilder _ c: () -> [any HTMLNode]
     ) -> any HTMLNode {
         el(
-            "dt",
+            .dt,
             attrs,
             c
         )
@@ -449,7 +449,7 @@ extension HTML {
         @HTMLBuilder _ c: () -> [any HTMLNode]
     ) -> any HTMLNode {
         el(
-            "dd",
+            .dd,
             attrs,
             c
         )

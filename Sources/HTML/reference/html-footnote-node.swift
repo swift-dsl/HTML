@@ -30,7 +30,7 @@ public struct Footnote: HTMLNode, Sendable {
         indent: Int
     ) -> String {
         HTMLElement(
-            "sup",
+            .sup,
             attrs: [
                 "class": "footnote",
                 "data-footnote": text

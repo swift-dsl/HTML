@@ -56,7 +56,7 @@ public extension HTMLDocument {
 
             if let element = node as? HTMLElement {
                 switch element.tag {
-                case "html":
+                case .html:
                     documentAttributes.html.merge(element.attrs)
 
                     for child in element.children {
@@ -67,11 +67,11 @@ public extension HTMLDocument {
                         )
                     }
 
-                case "head":
+                case .head:
                     documentAttributes.head.merge(element.attrs)
                     head.append(contentsOf: element.children)
 
-                case "body":
+                case .body:
                     documentAttributes.body.merge(element.attrs)
                     body.append(contentsOf: element.children)
 

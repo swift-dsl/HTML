@@ -76,16 +76,16 @@ public enum HTMLPlainTextCollector {
             }
 
         case let el as HTMLElement:
-            let tag = el.tag.lowercased()
+            let tag = el.tag
 
             if isBlockish(tag) {
                 parts.append(options.separator)
-            } else if tag == "br" {
+            } else if tag == .br {
                 parts.append(options.separator)
                 return
             }
 
-            if tag == "img", options.includeImageAltText {
+            if tag == .img, options.includeImageAltText {
                 if let alt = el.attrs.value(for: "alt"), !alt.isEmpty {
                     parts.append(alt)
                     parts.append(options.separator)
@@ -110,14 +110,14 @@ public enum HTMLPlainTextCollector {
         }
     }
 
-    private static func isBlockish(_ tag: String) -> Bool {
+    private static func isBlockish(_ tag: HTMLTag) -> Bool {
         switch tag {
-        case "p", "div", "section", "article", "header", "footer", "nav",
-             "main", "aside", "ul", "ol", "li", "dl", "dt", "dd",
-             "h1", "h2", "h3", "h4", "h5", "h6",
-             "blockquote", "pre", "figure", "figcaption",
-             "table", "thead", "tbody", "tfoot", "tr", "td", "th",
-             "hr":
+        case .p, .div, .section, .article, .header, .footer, .nav,
+             .main, .aside, .ul, .ol, .li, .dl, .dt, .dd,
+             .h1, .h2, .h3, .h4, .h5, .h6,
+             .blockquote, .pre, .figure, .figcaption,
+             .table, .thead, .tbody, .tfoot, .tr, .td, .th,
+             .hr:
             return true
         default:
             return false
