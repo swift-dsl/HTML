@@ -134,10 +134,26 @@ public struct HTMLAttribute: ExpressibleByDictionaryLiteral, Sendable {
         storage.append((key, value))
     }
 
+    /// Appends `other`'s attributes. Classes join the existing `class`
+    /// attribute (tokens already there are kept once): an element has one
+    /// `class` attribute, and a browser ignores a second.
     public mutating func merge(
         _ other: HTMLAttribute
     ) {
-        storage.append(contentsOf: other.storage)
+        for (key, value) in other.storage {
+            guard key == "class",
+                  let value,
+                  let index = storage.firstIndex(where: { $0.0 == "class" })
+            else {
+                storage.append((key, value))
+                continue
+            }
+            var tokens = (storage[index].1 ?? "").split(separator: " ").map(String.init)
+            for token in value.split(separator: " ").map(String.init) where !tokens.contains(token) {
+                tokens.append(token)
+            }
+            storage[index].1 = tokens.joined(separator: " ")
+        }
         semanticClassStorage.formUnion(other.semanticClassStorage)
         semanticIDStorage.formUnion(other.semanticIDStorage)
     }

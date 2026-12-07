@@ -25,7 +25,28 @@ enum HTMLFlowSuite:
         plainTextCollection,
         timeElement,
         tagVocabulary,
+        classMerge,
     ]
+
+    static let classMerge =
+        TestFlow(
+            "class-merge",
+            title: "Merging classes joins them into one class attribute",
+            tags: ["html", "attributes"]
+        ) {
+            var attrs: HTMLAttribute = ["class": "card", "id": "a"]
+            attrs.merge(["class": "card--soft card"])
+            attrs.merge(["data-tone": "inverse"])
+            let html = [HTML.el(.div, attrs)].snippet(options: .Defaults.minified())
+            try Expect.equal(html, "<div class=\"card card--soft\" id=\"a\" data-tone=\"inverse\"></div>", "merge.one-class")
+            try Expect.equal(attrs.classList, ["card", "card--soft"], "merge.class-list")
+
+            var empty = HTMLAttribute()
+            empty.merge(["class": "x"])
+            try Expect.equal(empty.value(for: "class"), "x", "merge.first-class")
+
+            return []
+        }
 
     static let tagVocabulary =
         TestFlow(
