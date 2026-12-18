@@ -26,7 +26,24 @@ enum HTMLFlowSuite:
         timeElement,
         tagVocabulary,
         classMerge,
+        themeRoles,
     ]
+
+    static let themeRoles =
+        TestFlow(
+            "theme-roles",
+            title: "Headings carry a level and a role, sections a band: the theme's vocabulary as attributes",
+            tags: ["html", "attributes"]
+        ) {
+            let footer = [HTML.heading(.h2, role: .minor, ["class": "foot"]) { HTML.text("Werkgebied") }].snippet(options: .Defaults.minified())
+            try Expect.equal(footer, "<h2 class=\"foot\" data-type=\"minor\">Werkgebied</h2>", "role.heading")
+            let statement = [HTML.text(role: .statement) { HTML.text("Weer gewoon wandelen.") }].snippet(options: .Defaults.minified())
+            try Expect.equal(statement, "<p data-type=\"statement\">Weer gewoon wandelen.</p>", "role.text")
+            let band = [HTML.band(.quiet, ["data-band": "loud"]) {}].snippet(options: .Defaults.minified())
+            try Expect.equal(band, "<section data-band=\"quiet\"></section>", "role.band-wins")
+            try Expect.equal(HTML.HeadingLevel.h3.tag, .h3, "role.level-tag")
+            return []
+        }
 
     static let classMerge =
         TestFlow(
