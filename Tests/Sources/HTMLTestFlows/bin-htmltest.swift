@@ -4,22 +4,12 @@ import TestFlows
 @main
 enum HTMLTestFlowMain {
     static func main() async {
-        await TestFlowCLI.run(
-            suite:
-                HTMLFlowSuite.self
-        )
+        await TestFlowCLI.run(HTMLFlowSuite.suite)
     }
 }
 
-enum HTMLFlowSuite:
-    TestFlowRegistry
-{
-    static let title =
-        "HTML semantic flows"
-
-    static let flows:
-        [TestFlow] =
-    [
+enum HTMLFlowSuite {
+    static let suite = TestSuite("html", title: "HTML semantic flows", tests: [
         serializationPolicy,
         semanticContentParity,
         plainTextCollection,
@@ -27,10 +17,10 @@ enum HTMLFlowSuite:
         tagVocabulary,
         classMerge,
         themeRoles,
-    ]
+    ])
 
     static let themeRoles =
-        TestFlow(
+        Test(
             "theme-roles",
             title: "Headings carry a level and a role, sections a band: the theme's vocabulary as attributes",
             tags: ["html", "attributes"]
@@ -46,7 +36,7 @@ enum HTMLFlowSuite:
         }
 
     static let classMerge =
-        TestFlow(
+        Test(
             "class-merge",
             title: "Merging classes joins them into one class attribute",
             tags: ["html", "attributes"]
@@ -66,7 +56,7 @@ enum HTMLFlowSuite:
         }
 
     static let tagVocabulary =
-        TestFlow(
+        Test(
             "tag-vocabulary",
             title: "HTMLTag names round-trip, custom tags compare by name, void tags render without a close",
             tags: ["html", "elements"]
@@ -94,7 +84,7 @@ enum HTMLFlowSuite:
         }
 
     static let timeElement =
-        TestFlow(
+        Test(
             "time-element",
             title: "HTML.time carries the machine-readable datetime and readable content",
             tags: ["html", "elements"]
@@ -118,7 +108,7 @@ enum HTMLFlowSuite:
         }
 
     static let serializationPolicy =
-        TestFlow(
+        Test(
             "serialization-policy",
             title:
                 "HTML render options describe textual representation only",
@@ -184,7 +174,7 @@ enum HTMLFlowSuite:
         }
 
     static let semanticContentParity =
-        TestFlow(
+        Test(
             "semantic-content-parity",
             title:
                 "Serializer formatting choices do not decide whether semantic content exists",
@@ -264,7 +254,7 @@ enum HTMLFlowSuite:
         }
 
     static let plainTextCollection =
-        TestFlow(
+        Test(
             "plain-text-collection",
             title:
                 "HTML-local analysis consumes the supplied tree without environment projection",
